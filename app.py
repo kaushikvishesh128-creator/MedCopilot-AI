@@ -34,6 +34,8 @@ st.sidebar.info(
 
 @st.cache_resource
 def get_engine():
+    if "GEMINI_API_KEY" in st.secrets:
+      os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
     return UltimateMedicalEngine()
 
 try:
